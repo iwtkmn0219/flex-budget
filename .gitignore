@@ -1,6 +1,17 @@
+# Replit
+.replit
+replit.nix
+*.db
+
+# OS
+.DS_Store
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
+*.py[cod]
+venv/
+.env
 *$py.class
 
 # C extensions

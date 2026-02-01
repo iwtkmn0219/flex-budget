@@ -1,38 +1,22 @@
-modules = ["python-3.11"]
-[agent]
-expertMode = true
+# Run 버튼을 누르면 backend 폴더로 이동 후 서버 실행
+run = "source venv/bin/activate && cd backend && python3 -m uvicorn main:app --host 0.0.0.0 --port 8080 --reload"
 
+# 환경 설정
 [nix]
-channel = "stable-25_05"
+channel = "stable-23_05"
 
-[workflows]
-runButton = "Project"
-
-[[workflows.workflow]]
-name = "Project"
-mode = "parallel"
-author = "agent"
-
-[[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "Flask Server"
-
-[[workflows.workflow]]
-name = "Flask Server"
-author = "agent"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "python main.py"
-waitForPort = 5000
-
-[workflows.workflow.metadata]
-outputType = "webview"
+[env]
+PYTHONPATH = "$PYTHONPATH:$REPL_HOME/backend"
+PIP_USER = "0"
 
 [[ports]]
-localPort = 5000
+localPort = 8080
 externalPort = 80
 
-[deployment]
-deploymentTarget = "autoscale"
-run = ["gunicorn", "--bind=0.0.0.0:5000", "--reuse-port", "main:app"]
+[userenv]
+
+[userenv.shared]
+DATABASE_URL = "postgresql://neondb_owner:npg_MxG5Ly6ZYoEB@ep-spring-wave-a1yz3bm4.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+
+[agent]
+expertMode = true
